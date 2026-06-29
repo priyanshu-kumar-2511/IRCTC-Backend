@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/users/**
+        - id: train-service
+          uri: lb://train-service
+          predicates:
+            - Path=/api/v1/trains/**
+        - id: fare-service
+          uri: lb://fare-service
+          predicates:
+            - Path=/api/v1/fares/**
+        - id: availability-service
+          uri: lb://availability-service
+          predicates:
+            - Path=/api/v1/availability/**
+        - id: booking-service
+          uri: lb://booking-service
+          predicates:
+            - Path=/api/v1/bookings/**
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/v1/payments/**
+        - id: pnr-service
+          uri: lb://pnr-service
+          predicates:
+            - Path=/api/v1/pnr/**
+        - id: cancellation-service
+          uri: lb://cancellation-service
+          predicates:
+            - Path=/api/v1/cancellations/**
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/v1/notifications/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
